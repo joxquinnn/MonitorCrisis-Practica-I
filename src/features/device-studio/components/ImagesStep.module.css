@@ -1,0 +1,361 @@
+.container {
+  display: grid;
+  gap: 24px;
+}
+
+.header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--db-line-strong);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--db-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--db-ink);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--db-muted);
+}
+
+.section {
+  display: grid;
+  gap: 14px;
+}
+
+.sectionLabel {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--db-muted);
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+  .gridTwo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.questionGroup {
+  background: var(--db-surface);
+  border: 1px solid var(--db-line-strong);
+  border-radius: var(--db-radius);
+  padding: 20px;
+  box-shadow: var(--db-shadow-card);
+  display: grid;
+  gap: 16px;
+}
+
+.questionGroupTitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--db-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--db-ink);
+}
+
+.badgeNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--db-brand-soft);
+  border: 1px solid var(--db-line);
+  color: var(--db-brand-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.slotCard {
+  background: var(--db-bg);
+  border: 1px solid var(--db-line-strong);
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.slotDragOver {
+  border-color: var(--db-brand);
+  background: var(--db-surface-2);
+}
+
+.slotHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slotTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--db-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusReady {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #047857;
+}
+
+.statusEmpty {
+  font-size: 0.78rem;
+  color: var(--db-muted);
+}
+
+.dropzone {
+  position: relative;
+  width: 100%;
+  height: 176px;
+  border-radius: 12px;
+  border: 2px dashed var(--db-line-strong);
+  background: var(--db-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.dropzone:hover {
+  border-color: var(--db-brand);
+}
+
+.previewImg {
+  width: 100%;
+  height: 100%;
+}
+
+.fitContain {
+  object-fit: contain;
+}
+
+.fitCover {
+  object-fit: cover;
+}
+
+.dropPrompt {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--db-muted);
+}
+
+.dropMain {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--db-ink);
+}
+
+.dropHint {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--db-muted);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--db-brand-strong);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.errorBox {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.reuploadBox {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+  font-size: 0.8rem;
+  display: grid;
+  gap: 8px;
+}
+
+.reuploadBtn {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #f59e0b;
+  background: var(--db-surface);
+  color: #b45309;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slotActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fitSelect {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--db-line-strong);
+  background: var(--db-surface);
+  color: var(--db-ink);
+  font-size: 0.8rem;
+}
+
+.actionLinks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.linkPrimary,
+.linkDanger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.linkPrimary {
+  color: var(--db-brand-strong);
+}
+
+.linkPrimary:hover,
+.linkDanger:hover {
+  text-decoration: underline;
+}
+
+.linkDanger {
+  color: #b91c1c;
+}
+
+.logsBox {
+  border: 1px solid var(--db-line-strong);
+  border-radius: var(--db-radius);
+  padding: 14px 18px;
+  background: var(--db-surface);
+}
+
+.logsSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--db-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.logsSummary::-webkit-details-marker {
+  display: none;
+}
+
+.logsBody {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--db-line-strong);
+  display: grid;
+  gap: 10px;
+}
+
+.logsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--db-muted);
+}
+
+.logList {
+  max-height: 220px;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.logEntry {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--db-line-strong);
+  background: var(--db-bg);
+  font-size: 0.8rem;
+}
+
+.logEntryWarn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+
+.logEntryError {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.logMeta {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.logMsg {
+  margin: 4px 0 0;
+}

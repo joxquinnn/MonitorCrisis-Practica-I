@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--db-line);
@@ -58,12 +58,12 @@
   gap: 8px;
   margin: 0;
   padding: 6px 12px;
-  min-height: 38px;
+  min-height: 36px;
   border-radius: 999px;
   background: var(--db-surface-2);
   border: 1px solid var(--db-line);
   color: var(--db-ink);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -102,51 +102,41 @@
   color: #b91c1c;
 }
 
-.actions {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.fieldLabel {
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--db-muted);
-  font-weight: 700;
-}
-
-.select {
-  min-height: 38px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--db-line-strong);
-  background: var(--db-surface);
-  color: var(--db-ink);
-  font-weight: 600;
-  font-size: 0.86rem;
-  cursor: pointer;
-}
-
-.select:disabled {
-  cursor: not-allowed;
-  color: var(--db-muted);
+.viewSwitcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 12px;
   background: var(--db-surface-2);
+  border: 1px solid var(--db-line-strong);
+  gap: 4px;
 }
 
-.select:focus-visible {
-  outline: 2px solid var(--db-brand);
-  outline-offset: 2px;
+.viewTab {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--db-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
 }
 
-/* Dos filas: marca + selectores arriba, estado abajo. */
+.viewTab:hover:not(.viewTabActive) {
+  color: var(--db-ink);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.viewTabActive {
+  background: var(--db-surface);
+  color: var(--db-brand-strong);
+  box-shadow: var(--db-shadow);
+}
+
 @media (max-width: 1200px) {
   .nav {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -161,7 +151,6 @@
   }
 }
 
-/* Móvil: columna única y barra no fija para no tapar el contenido. */
 @media (max-width: 700px) {
   .header {
     position: static;
@@ -171,9 +160,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .actions {
-    flex-wrap: wrap;
-    justify-content: flex-start;
+  .viewSwitcher {
+    width: 100%;
+  }
+
+  .viewTab {
+    flex: 1;
+    text-align: center;
   }
 
   .chip {

@@ -34,41 +34,45 @@ export function useAwsEnvios(intervaloMs = 5000, limite = 50) {
   const [historial, setHistorial] = useState<EnvioRegistro[]>([]);
   const [cargando, setCargando] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [refreshTick, setRefreshTick] = useState<number>(0);
 
-  const recargar = useCallback(async (signal?: AbortSignal) => {
-    try {
-      const res = await fetch(`${API_URL}?limit=${limite}`, { signal });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-      const data: RespuestaAws = await res.json();
-      if (!data.ok) throw new Error('Error en respuesta de AWS');
-
-      setUltimo(data.ultimo);
-      setHistorial(data.historial);
-      setError(null);
-    } catch (err) {
-      if ((err as Error).name !== 'AbortError') {
-        setError((err as Error).message);
-      }
-    } finally {
-      setCargando(false);
-    }
-  }, [limite]);
+  const recargar = useCallback(() => {
+    setCargando(true);
+    setRefreshTick((prev) => prev + 1);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    recargar(controller.signal);
 
-    const timer = setInterval(() => {
-      recargar(controller.signal);
-    }, intervaloMs);
+    const consultarApi = () => {
+      fetch(`${API_URL}?limit=${limite}`, { signal: controller.signal })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json() as Promise<RespuestaAws>;
+        })
+        .then((data) => {
+          if (!data.ok) throw new Error('Error en respuesta de AWS');
+          setUltimo(data.ultimo);
+          setHistorial(data.historial);
+          setError(null);
+          setCargando(false);
+        })
+        .catch((err: unknown) => {
+          if ((err as Error).name !== 'AbortError') {
+            setError((err as Error).message);
+            setCargando(false);
+          }
+        });
+    };
+
+    consultarApi();
+    const timer = setInterval(consultarApi, intervaloMs);
 
     return () => {
       controller.abort();
       clearInterval(timer);
     };
-  }, [recargar, intervaloMs]);
+  }, [limite, intervaloMs, refreshTick]);
 
   return { ultimo, historial, cargando, error, recargar };
 }

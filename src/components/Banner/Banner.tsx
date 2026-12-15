@@ -2,20 +2,22 @@ import type { ReactElement } from 'react';
 import styles from './Banner.module.css';
 
 interface BannerProps {
-  deviceLabel: string;
+  eyebrow: string;
+  title: string;
+  description: string;
 }
 
-/** Cabecera compacta de página: título y dispositivo activo. */
-export function Banner({ deviceLabel }: BannerProps): ReactElement {
+/** Cabecera contextual de vista con jerarquía clínica clara. */
+export function Banner({ eyebrow, title, description }: BannerProps): ReactElement {
   return (
-    <section className={styles.banner} aria-labelledby="dashboard-title">
-      <h1 id="dashboard-title" className={styles.title}>
-        Monitoreo de crisis en tiempo real
-      </h1>
-      <p className={styles.device}>
-        <span className={styles.deviceLabel}>Tipo: </span>
-        <strong>{deviceLabel}</strong>
-      </p>
+    <section className={styles.banner} aria-labelledby="page-banner-title">
+      <div className={styles.content}>
+        <p className={styles.eyebrow}>{eyebrow}</p>
+        <h1 id="page-banner-title" className={styles.title}>
+          {title}
+        </h1>
+        <p className={styles.lead}>{description}</p>
+      </div>
     </section>
   );
 }
