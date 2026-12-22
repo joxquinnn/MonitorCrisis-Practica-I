@@ -8,8 +8,11 @@ import type {
   ThemeData,
 } from '../types/types';
 
-export const STUDIO_API_BASE =
-  (import.meta.env.VITE_STUDIO_API_URL as string | undefined) ?? 'http://localhost:8000';
+const ANSWER_ID_MAX_LEN = 16;
+
+export const STUDIO_API_BASE = (
+  (import.meta.env.VITE_STUDIO_API_URL as string | undefined)?.trim() || 'http://localhost:8000'
+).replace(/\/+$/, '');
 
 export function createUid(prefix = 'item'): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -18,24 +21,35 @@ export function createUid(prefix = 'item'): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export function slugifyLabel(label: string): string {
+export function slugifyLabel(label: string, maxLen = ANSWER_ID_MAX_LEN): string {
   const normalized = label
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_|_$/g, '');
+    .replace(/^_+|_+$/g, '')
+    .slice(0, maxLen)
+    .replace(/_+$/g, '');
   return normalized || 'opcion';
 }
 
 export function recalculateAnswerSlugs(answers: AnswerItem[]): AnswerItem[] {
-  const used = new Map<string, number>();
+  const used = new Set<string>();
   return answers.map((ans) => {
-    const base = slugifyLabel(ans.label);
-    const count = used.get(base) ?? 0;
-    used.set(base, count + 1);
-    const id = count === 0 ? base : `${base}_${count + 1}`;
-    return { ...ans, id };
+    const base = slugifyLabel(ans.label, ANSWER_ID_MAX_LEN);
+    let candidate = base;
+    let suffix = 2;
+
+    while (used.has(candidate)) {
+      const suffixStr = `_${suffix}`;
+      const trimmedBase =
+        base.slice(0, Math.max(1, ANSWER_ID_MAX_LEN - suffixStr.length)).replace(/_+$/g, '') || 'o';
+      candidate = `${trimmedBase}${suffixStr}`;
+      suffix += 1;
+    }
+
+    used.add(candidate);
+    return { ...ans, id: candidate };
   });
 }
 
@@ -57,7 +71,7 @@ export function getExportableQuestionnaire(
         .filter((idx): idx is number => idx !== undefined && idx !== qIdx);
 
       const cleanAns: ExportableAnswer = {
-        id: ans.id || slugifyLabel(ans.label),
+        id: ans.id ? slugifyLabel(ans.id, ANSWER_ID_MAX_LEN) : slugifyLabel(ans.label, ANSWER_ID_MAX_LEN),
         label: ans.label,
         risk: ans.risk,
       };
@@ -80,7 +94,7 @@ export function getExportableQuestionnaire(
   });
 
   return {
-    schema_version: questionnaire.schema_version || 2,
+    schema_version: 2,
     questions,
   };
 }
@@ -104,6 +118,7 @@ export function createInitialQuestion(): QuestionItem {
 }
 
 export const DEFAULT_THEME: ThemeData = {
+  schema_version: 1,
   name: 'Clínico Oscuro',
   mode: 'dark',
   bg: '#1E2622',
@@ -145,9 +160,13 @@ export function normalizeImportedQuestionnaire(raw: unknown): QuestionnaireState
   const uidByIndex = source.questions.map((q) => q.uid || createUid('q'));
 
   const questions: QuestionItem[] = source.questions.map((q, qIdx) => {
-    const rawAnswers = Array.isArray(q.answers) && q.answers.length >= 2
-      ? q.answers
-      : [{ label: '', risk: 0 }, { label: '', risk: 0 }];
+    const rawAnswers =
+      Array.isArray(q.answers) && q.answers.length >= 2
+        ? q.answers
+        : [
+            { label: '', risk: 0 },
+            { label: '', risk: 0 },
+          ];
 
     const answers: AnswerItem[] = rawAnswers.slice(0, 4).map((ans, aIdx) => {
       const riskVal = [0, 1, 2, 3].includes(Number(ans.risk))
@@ -163,7 +182,9 @@ export function normalizeImportedQuestionnaire(raw: unknown): QuestionnaireState
 
       return {
         uid: ans.uid || createUid('ans'),
-        id: ans.id || slugifyLabel(ans.label || `opcion_${aIdx + 1}`),
+        id: ans.id
+          ? slugifyLabel(ans.id, ANSWER_ID_MAX_LEN)
+          : slugifyLabel(ans.label || `opcion_${aIdx + 1}`, ANSWER_ID_MAX_LEN),
         label: String(ans.label ?? ''),
         risk: riskVal,
         ...(blockQuestionUids && blockQuestionUids.length > 0 ? { blockQuestionUids } : {}),
@@ -183,7 +204,7 @@ export function normalizeImportedQuestionnaire(raw: unknown): QuestionnaireState
   });
 
   return {
-    schema_version: Number(source.schema_version) || 2,
+    schema_version: 2,
     questions,
   };
 }
