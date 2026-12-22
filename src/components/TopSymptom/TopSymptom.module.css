@@ -54,6 +54,8 @@
 
 .empty {
   margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--db-muted);
 }
 
@@ -61,6 +63,6 @@
 .noData {
   font-family: var(--db-font);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--db-muted);
 }

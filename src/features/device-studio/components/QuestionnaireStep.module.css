@@ -10,14 +10,16 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--db-line-strong);
+  border-bottom: 1px solid var(--db-line);
 }
 
+/* N1 · Título de paso */
 .title {
   margin: 0;
   font-family: var(--db-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
   color: var(--db-ink);
 }
 
@@ -48,7 +50,7 @@
   border-radius: 999px;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
   font-size: 0.84rem;
   font-weight: 700;
 }
@@ -66,8 +68,10 @@
   border-radius: 12px;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
   font-size: 0.88rem;
+  font-weight: 500;
+  scroll-margin-top: calc(var(--db-navbar-h) + 24px);
 }
 
 .questionList {
@@ -77,12 +81,13 @@
 
 .questionCard {
   background: var(--db-surface);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   border-radius: var(--db-radius);
   padding: 22px;
   box-shadow: var(--db-shadow-card);
   display: grid;
   gap: 16px;
+  scroll-margin-top: calc(var(--db-navbar-h) + 24px);
 }
 
 .questionCardError {
@@ -91,9 +96,12 @@
 
 .questionTop {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--db-line-subtle);
 }
 
 .questionIdentity {
@@ -106,22 +114,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--db-brand-soft);
-  border: 1px solid var(--db-line);
-  color: var(--db-brand-strong);
+  background: var(--db-brand);
+  color: var(--db-brand-ink);
+  font-family: var(--db-display);
   font-size: 0.85rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
+/* N2 · Encabezado de tarjeta */
 .questionTitle {
   margin: 0;
   font-family: var(--db-display);
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--db-ink);
 }
 
@@ -134,15 +145,57 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--db-muted);
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .removeBtn:hover {
   background: #fef2f2;
   border-color: #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
+}
+
+.removeBtn:active {
+  background: #fee2e2;
+}
+
+.confirmGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.confirmRemoveBtn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.confirmRemoveBtn:hover {
+  background: #991b1b;
+}
+
+.cancelRemoveBtn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--db-line);
+  background: var(--db-surface);
+  color: var(--db-ink-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelRemoveBtn:hover {
+  background: var(--db-surface-2);
 }
 
 .fieldGroup {
@@ -153,18 +206,34 @@
 .labelRow {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  font-size: 0.82rem;
+  align-items: baseline;
+  gap: 8px;
 }
 
-.label {
-  font-weight: 600;
+/* N4 · Etiqueta primaria */
+.primaryLabel {
+  font-family: var(--db-font);
+  font-size: 0.92rem;
+  font-weight: 700;
   color: var(--db-ink);
 }
 
+/* N5 · Sub-etiqueta / Control */
+.label {
+  font-family: var(--db-font);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--db-ink-2);
+}
+
+/* N6 · Ayuda / Metadatos */
 .counter {
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .input,
@@ -173,10 +242,16 @@
   min-height: 40px;
   padding: 8px 12px;
   border-radius: 10px;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   background: var(--db-surface);
   color: var(--db-ink);
   font-size: 0.92rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:hover,
+.select:hover {
+  border-color: var(--db-ink-2);
 }
 
 .input:focus,
@@ -187,19 +262,21 @@
 }
 
 .detailsBox {
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   border-radius: 12px;
   padding: 12px 14px;
-  background: var(--db-bg);
+  background: var(--db-surface-2);
 }
 
+/* N5 · Sub-etiqueta / Control */
 .summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.84rem;
+  font-family: var(--db-font);
+  font-size: 0.81rem;
   font-weight: 600;
-  color: var(--db-muted);
+  color: var(--db-ink-2);
   cursor: pointer;
   list-style: none;
 }
@@ -208,10 +285,18 @@
   display: none;
 }
 
+.summary svg {
+  transition: transform 0.15s ease;
+}
+
+.detailsBox[open] .summary svg {
+  transform: rotate(180deg);
+}
+
 .detailsBody {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--db-line-strong);
+  border-top: 1px solid var(--db-line-subtle);
 }
 
 .checkLabel {
@@ -227,18 +312,24 @@
   margin-top: 2px;
   accent-color: var(--db-brand);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
+/* N5 · Sub-etiqueta / Control */
 .checkTitle {
   display: block;
-  font-size: 0.88rem;
+  font-family: var(--db-font);
+  font-size: 0.81rem;
   font-weight: 600;
-  color: var(--db-ink);
+  color: var(--db-ink-2);
 }
 
+/* N6 · Ayuda / Metadatos */
 .checkDesc {
   display: block;
-  font-size: 0.8rem;
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
   margin-top: 2px;
 }
@@ -247,24 +338,38 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+/* N3 · Separador de sección */
+.sectionLabel {
+  font-family: var(--db-display);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--db-brand-strong);
+}
+
+/* N6 · Ayuda / Metadatos */
+.answersHint {
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
-  padding-top: 4px;
 }
 
 .answersList {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .answerCard {
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   border-radius: 12px;
   padding: 16px;
-  background: var(--db-bg);
+  background: var(--db-surface-2);
   display: grid;
   gap: 14px;
 }
@@ -274,9 +379,18 @@
   background: #fef2f2;
 }
 
+.answerCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--db-line-subtle);
+}
+
 .answerTop {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px auto;
+  grid-template-columns: minmax(0, 1fr) 260px;
   gap: 12px;
   align-items: end;
 }
@@ -289,14 +403,17 @@
 
 .blocksSection {
   padding-top: 12px;
-  border-top: 1px solid var(--db-line-strong);
+  border-top: 1px solid var(--db-line-subtle);
   display: grid;
   gap: 6px;
 }
 
+/* N6 · Ayuda / Metadatos */
 .hint {
   margin: 0;
-  font-size: 0.8rem;
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
 }
 
@@ -310,12 +427,19 @@
 .blockChip {
   padding: 5px 10px;
   border-radius: 8px;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   background: var(--db-surface);
-  color: var(--db-muted);
+  color: var(--db-ink-2);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.blockChip:hover:not(.blockChipSelected) {
+  background: var(--db-surface-3);
+  border-color: var(--db-brand);
+  color: var(--db-ink);
 }
 
 .blockChipSelected {
@@ -326,7 +450,7 @@
 
 .flagsGrid {
   padding-top: 12px;
-  border-top: 1px solid var(--db-line-strong);
+  border-top: 1px solid var(--db-line-subtle);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -342,11 +466,16 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
   background: var(--db-surface);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.flagItem:hover {
+  border-color: var(--db-brand-strong);
 }
 
 .errorLine {
@@ -354,9 +483,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #b91c1c;
+  color: #991b1b;
 }
 
 .addAnswerBtn {
@@ -364,25 +493,32 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: 8px;
-  border: 1px solid var(--db-line);
+  border: 1px solid var(--db-line-brand);
   background: var(--db-surface-2);
   color: var(--db-brand-strong);
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .addAnswerBtn:hover {
   background: var(--db-brand-soft);
+  border-color: var(--db-brand);
+}
+
+.addAnswerBtn:active {
+  background: var(--db-surface-3);
 }
 
 .addQuestionBtn {
   width: 100%;
   min-height: 52px;
   border-radius: var(--db-radius);
-  border: 2px dashed var(--db-line-strong);
+  border: 2px dashed var(--db-line);
   background: var(--db-surface);
   color: var(--db-brand-strong);
   font-size: 0.94rem;
@@ -398,4 +534,8 @@
 .addQuestionBtn:hover {
   border-color: var(--db-brand);
   background: var(--db-surface-2);
+}
+
+.addQuestionBtn:active {
+  background: var(--db-surface-3);
 }

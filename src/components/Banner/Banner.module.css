@@ -1,6 +1,6 @@
 .banner {
-  background: linear-gradient(100deg, #ecfeff 0%, rgba(224, 242, 254, 0.6) 55%, #ffffff 100%);
-  border: 1px solid var(--db-line);
+  background: linear-gradient(105deg, var(--db-brand-soft) 0%, var(--db-surface-2) 52%, var(--db-surface) 100%);
+  border: 1px solid var(--db-line-brand);
   border-radius: var(--db-radius-lg);
   padding: 22px 28px;
   box-shadow: var(--db-shadow);

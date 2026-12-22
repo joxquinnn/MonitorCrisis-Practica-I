@@ -21,6 +21,6 @@
 
 .tone_neutral {
   --tone-fg: #475569;
-  --tone-bg: #f8fdff;
-  --tone-solid: #e2e8f0;
+  --tone-bg: var(--db-surface-2);
+  --tone-solid: var(--db-line);
 }

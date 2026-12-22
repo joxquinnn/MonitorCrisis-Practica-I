@@ -48,12 +48,13 @@ export interface ExportableQuestionnaire {
 }
 
 export interface ThemeData {
+  schema_version?: number;
   name: string;
   mode: 'dark' | 'light';
   bg: string;
   text: string;
   answer: string;
-  [key: string]: string;
+  [key: string]: string | number | undefined;
 }
 
 export type ImageRole = 'welcome' | 'end' | 'answer_icon';

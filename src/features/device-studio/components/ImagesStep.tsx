@@ -206,6 +206,7 @@ export function ImagesStep(): ReactElement {
         <div
           role="button"
           tabIndex={0}
+          aria-label={`Seleccionar o arrastrar imagen para ${slot.label}`}
           onClick={() => fileInputRefs.current[slot.file_field]?.click()}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -321,19 +322,21 @@ export function ImagesStep(): ReactElement {
 
       <section className={styles.section}>
         <h3 className={styles.sectionLabel}>Pantallas del sistema</h3>
-        <div className={styles.gridTwo}>
-          {renderSlot({
-            role: 'welcome',
-            label: 'Pantalla de inicio',
-            file_field: 'img_welcome',
-            isSquare: false,
-          })}
-          {renderSlot({
-            role: 'end',
-            label: 'Pantalla de cierre',
-            file_field: 'img_end',
-            isSquare: false,
-          })}
+        <div className={styles.questionGroup}>
+          <div className={styles.gridTwo}>
+            {renderSlot({
+              role: 'welcome',
+              label: 'Pantalla de inicio',
+              file_field: 'img_welcome',
+              isSquare: false,
+            })}
+            {renderSlot({
+              role: 'end',
+              label: 'Pantalla de cierre',
+              file_field: 'img_end',
+              isSquare: false,
+            })}
+          </div>
         </div>
       </section>
 

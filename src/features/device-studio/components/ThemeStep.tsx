@@ -36,7 +36,7 @@ export function ThemeStep({ spec }: { spec: ApiSpec | null }): ReactElement {
     fetch(`${STUDIO_API_BASE}/api/theme/validate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(debouncedTheme),
+      body: JSON.stringify({ ...debouncedTheme, schema_version: 1 }),
       signal: controller.signal,
     })
       .then((res) => {
@@ -118,42 +118,45 @@ export function ThemeStep({ spec }: { spec: ApiSpec | null }): ReactElement {
 
       <div className={styles.layoutGrid}>
         <div className={styles.formColumn}>
-          <div className={styles.twoCols}>
-            <div className={styles.fieldGroup}>
-              <label htmlFor="theme-name" className={styles.label}>
-                Nombre del tema
-              </label>
-              <input
-                id="theme-name"
-                type="text"
-                value={theme.name}
-                onChange={(e) => setTheme({ ...theme, name: e.target.value })}
-                className={styles.input}
-                placeholder="Ej. Clínico Oscuro"
-              />
-              {errorsFor('name').map((e, i) => (
-                <p key={i} className={styles.errorLine}>
-                  <AlertTriangleIcon size={14} />
-                  <span>{e.message}</span>
-                </p>
-              ))}
-            </div>
+          <div className={styles.generalCard}>
+            <h3 className={styles.sectionLabel}>Configuración general</h3>
+            <div className={styles.twoCols}>
+              <div className={styles.fieldGroup}>
+                <label htmlFor="theme-name" className={styles.label}>
+                  Nombre del tema
+                </label>
+                <input
+                  id="theme-name"
+                  type="text"
+                  value={theme.name}
+                  onChange={(e) => setTheme({ ...theme, name: e.target.value })}
+                  className={styles.input}
+                  placeholder="Ej. Clínico Oscuro"
+                />
+                {errorsFor('name').map((e, i) => (
+                  <p key={i} className={styles.errorLine}>
+                    <AlertTriangleIcon size={14} />
+                    <span>{e.message}</span>
+                  </p>
+                ))}
+              </div>
 
-            <div className={styles.fieldGroup}>
-              <label htmlFor="theme-mode" className={styles.label}>
-                Modo visual
-              </label>
-              <select
-                id="theme-mode"
-                value={theme.mode}
-                onChange={(e) =>
-                  setTheme({ ...theme, mode: e.target.value as 'dark' | 'light' })
-                }
-                className={styles.select}
-              >
-                <option value="dark">Oscuro</option>
-                <option value="light">Claro</option>
-              </select>
+              <div className={styles.fieldGroup}>
+                <label htmlFor="theme-mode" className={styles.label}>
+                  Modo visual
+                </label>
+                <select
+                  id="theme-mode"
+                  value={theme.mode}
+                  onChange={(e) =>
+                    setTheme({ ...theme, mode: e.target.value as 'dark' | 'light' })
+                  }
+                  className={styles.select}
+                >
+                  <option value="dark">Oscuro</option>
+                  <option value="light">Claro</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -161,7 +164,8 @@ export function ThemeStep({ spec }: { spec: ApiSpec | null }): ReactElement {
             <h3 className={styles.sectionLabel}>Tokens de color</h3>
 
             {colorKeys.map((key) => {
-              const val = theme[key] ?? '#000000';
+              const rawVal = theme[key];
+              const val = typeof rawVal === 'string' ? rawVal : '#000000';
               const keyErrors = errorsFor(key);
               const meta = COLOR_LABELS[key] ?? { title: key, hint: '' };
 
@@ -234,7 +238,7 @@ export function ThemeStep({ spec }: { spec: ApiSpec | null }): ReactElement {
               </div>
               <button
                 type="button"
-                onClick={() => setTheme(suggestion)}
+                onClick={() => setTheme({ ...suggestion, schema_version: 1 })}
                 className={styles.applyBtn}
               >
                 Aplicar ajuste recomendado
@@ -304,14 +308,14 @@ export function ThemeStep({ spec }: { spec: ApiSpec | null }): ReactElement {
                       style={
                         isFocused
                           ? {
-                              backgroundColor: 'transparent',
-                              border: `2px solid ${theme.answer ?? '#A8C4A2'}`,
-                              color: theme.text ?? '#E6EDE8',
-                            }
+                            backgroundColor: 'transparent',
+                            border: `2px solid ${theme.answer ?? '#A8C4A2'}`,
+                            color: theme.text ?? '#E6EDE8',
+                          }
                           : {
-                              backgroundColor: theme.answer ?? '#A8C4A2',
-                              color: buttonTextColor,
-                            }
+                            backgroundColor: theme.answer ?? '#A8C4A2',
+                            color: buttonTextColor,
+                          }
                       }
                     >
                       <span className={styles.screenBtnLabel}>{label}</span>

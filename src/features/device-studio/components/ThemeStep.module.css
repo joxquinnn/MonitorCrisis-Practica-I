@@ -10,14 +10,16 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--db-line-strong);
+  border-bottom: 1px solid var(--db-line);
 }
 
+/* N1 · Título de paso */
 .title {
   margin: 0;
   font-family: var(--db-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
   color: var(--db-ink);
 }
 
@@ -48,7 +50,7 @@
   border-radius: 999px;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
   font-size: 0.84rem;
   font-weight: 700;
 }
@@ -66,8 +68,10 @@
   border-radius: 12px;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
   font-size: 0.88rem;
+  font-weight: 500;
+  scroll-margin-top: calc(var(--db-navbar-h) + 24px);
 }
 
 .layoutGrid {
@@ -88,6 +92,16 @@
   gap: 20px;
 }
 
+.generalCard {
+  background: var(--db-surface);
+  border: 1px solid var(--db-line);
+  border-radius: var(--db-radius);
+  padding: 18px;
+  box-shadow: var(--db-shadow-card);
+  display: grid;
+  gap: 14px;
+}
+
 .twoCols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -105,10 +119,12 @@
   gap: 6px;
 }
 
+/* N5 · Sub-etiqueta / Control */
 .label {
-  font-size: 0.84rem;
+  font-family: var(--db-font);
+  font-size: 0.81rem;
   font-weight: 600;
-  color: var(--db-ink);
+  color: var(--db-ink-2);
 }
 
 .input,
@@ -117,19 +133,34 @@
   min-height: 40px;
   padding: 8px 12px;
   border-radius: 10px;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   background: var(--db-surface);
   color: var(--db-ink);
   font-size: 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.input:hover,
+.select:hover {
+  border-color: var(--db-ink-2);
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--db-brand);
+  box-shadow: 0 0 0 3px var(--db-brand-soft);
+}
+
+/* N3 · Separador de sección */
 .sectionLabel {
   margin: 0;
+  font-family: var(--db-display);
   font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--db-muted);
+  color: var(--db-brand-strong);
 }
 
 .paletteList {
@@ -139,25 +170,31 @@
 
 .colorCard {
   background: var(--db-surface);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   border-radius: 14px;
   padding: 16px;
-  box-shadow: var(--db-shadow);
+  box-shadow: var(--db-shadow-card);
   display: grid;
   gap: 10px;
 }
 
+/* N4 · Etiqueta primaria */
 .colorTitle {
   display: block;
+  font-family: var(--db-font);
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--db-ink);
 }
 
+/* N6 · Ayuda / Metadatos */
 .colorHint {
   display: block;
-  font-size: 0.8rem;
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
+  margin-top: 2px;
 }
 
 .colorControls {
@@ -171,9 +208,13 @@
   height: 40px;
   padding: 3px;
   border-radius: 10px;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   background: var(--db-surface);
   cursor: pointer;
+}
+
+.colorPicker:hover {
+  border-color: var(--db-ink-2);
 }
 
 .hexInput {
@@ -181,18 +222,29 @@
   min-height: 40px;
   padding: 6px 10px;
   border-radius: 10px;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   background: var(--db-surface);
   color: var(--db-ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.88rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hexInput:hover {
+  border-color: var(--db-ink-2);
+}
+
+.hexInput:focus {
+  outline: none;
+  border-color: var(--db-brand);
+  box-shadow: 0 0 0 3px var(--db-brand-soft);
 }
 
 .swatch {
   width: 56px;
   height: 40px;
   border-radius: 10px;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   margin-left: auto;
 }
 
@@ -203,7 +255,7 @@
   gap: 6px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #b91c1c;
+  color: #991b1b;
 }
 
 .suggestionBox {
@@ -249,11 +301,20 @@
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.applyBtn:hover {
+  background: var(--db-brand-strong);
+}
+
+.applyBtn:active {
+  background: #164e63;
 }
 
 .previewColumn {
   position: sticky;
-  top: calc(var(--db-navbar-h) + 20px);
+  top: calc(var(--db-navbar-h) + 24px);
   display: grid;
   justify-items: center;
   gap: 12px;
@@ -268,19 +329,26 @@
   gap: 8px;
 }
 
+/* N5 · Sub-etiqueta / Control */
 .previewLabel {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--db-ink);
+  font-family: var(--db-font);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--db-ink-2);
 }
 
 .previewSelect {
+  min-height: 32px;
   padding: 4px 8px;
   border-radius: 8px;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   background: var(--db-surface);
   color: var(--db-ink);
   font-size: 0.8rem;
+}
+
+.previewSelect:hover {
+  border-color: var(--db-ink-2);
 }
 
 .deviceShell {
@@ -290,7 +358,7 @@
   background: #0f172a;
   padding: 14px;
   border: 4px solid #334155;
-  box-shadow: var(--db-shadow-lg);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
 }
 
 .deviceNotch {
@@ -386,10 +454,13 @@
   margin: 12px auto 0;
 }
 
+/* N6 · Ayuda / Metadatos */
 .previewCaption {
   margin: 0;
   max-width: 260px;
   text-align: center;
-  font-size: 0.76rem;
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
 }

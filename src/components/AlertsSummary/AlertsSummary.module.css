@@ -46,7 +46,7 @@
   gap: 10px;
   margin: 16px 0 0;
   padding-top: 14px;
-  border-top: 1px solid var(--db-line-strong);
+  border-top: 1px solid var(--db-line-subtle);
   font-size: 0.88rem;
   color: var(--db-ink);
 }
@@ -65,11 +65,16 @@
   font-weight: 700;
 }
 
+.noDataInline {
+  font-weight: 500;
+  color: var(--db-muted);
+}
+
 /* Debe ir tras .total para imponerse. */
 .noData {
   font-family: var(--db-font);
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   color: var(--db-muted);
 }

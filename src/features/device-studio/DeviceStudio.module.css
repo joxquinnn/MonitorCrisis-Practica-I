@@ -10,10 +10,11 @@
   justify-content: space-between;
   gap: 16px;
   background: var(--db-surface);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   border-radius: var(--db-radius);
   padding: 14px 20px;
-  box-shadow: var(--db-shadow);
+  box-shadow: var(--db-shadow-card);
+  scroll-margin-top: calc(var(--db-navbar-h) + 24px);
 }
 
 .stepper {
@@ -31,7 +32,7 @@
   border-radius: 10px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--db-muted);
+  color: var(--db-ink-2);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -43,9 +44,13 @@
   color: var(--db-ink);
 }
 
+.stepBtn:active:not(.stepBtnActive) {
+  background: var(--db-surface-3);
+}
+
 .stepBtnActive {
   background: var(--db-brand-soft);
-  border-color: var(--db-line);
+  border-color: var(--db-line-brand);
   color: var(--db-brand-strong);
 }
 
@@ -57,7 +62,7 @@
   height: 22px;
   border-radius: 50%;
   background: var(--db-surface-2);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   font-size: 0.75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -77,9 +82,9 @@
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   background: var(--db-surface-2);
-  color: var(--db-muted);
+  color: var(--db-ink-2);
 }
 
 .apiOk {
@@ -91,7 +96,7 @@
 .apiOff {
   background: #fef2f2;
   border-color: #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
 }
 
 .dot {
@@ -106,10 +111,20 @@
   padding: 2px 8px;
   border-radius: 6px;
   border: 1px solid currentColor;
-  background: transparent;
+  background: var(--db-surface);
+  color: inherit;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.retryBtn:hover {
+  background: #fee2e2;
+}
+
+.retryBtn:active {
+  background: #fecaca;
 }
 
 .alertBanner {
@@ -122,9 +137,10 @@
   border-radius: var(--db-radius);
   background: #fef2f2;
   border: 1px solid #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
   font-size: 0.9rem;
   font-weight: 500;
+  scroll-margin-top: calc(var(--db-navbar-h) + 24px);
 }
 
 .alertText {
@@ -138,10 +154,19 @@
   border-radius: 8px;
   border: 1px solid #fca5a5;
   background: var(--db-surface);
-  color: #b91c1c;
+  color: #991b1b;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.alertRetry:hover {
+  background: #fee2e2;
+}
+
+.alertRetry:active {
+  background: #fecaca;
 }
 
 .footerNav {
@@ -150,7 +175,7 @@
   align-items: center;
   gap: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--db-line-strong);
+  border-top: 1px solid var(--db-line);
 }
 
 .navBtnSecondary,
@@ -169,13 +194,17 @@
 
 .navBtnSecondary {
   background: var(--db-surface);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   color: var(--db-ink);
 }
 
 .navBtnSecondary:hover:not(:disabled) {
   background: var(--db-surface-2);
   border-color: var(--db-brand);
+}
+
+.navBtnSecondary:active:not(:disabled) {
+  background: var(--db-surface-3);
 }
 
 .navBtnPrimary {
@@ -186,10 +215,18 @@
 
 .navBtnPrimary:hover:not(:disabled) {
   background: var(--db-brand-strong);
+  border-color: var(--db-brand-strong);
+}
+
+.navBtnPrimary:active:not(:disabled) {
+  background: #164e63;
 }
 
 .navBtnSecondary:disabled,
 .navBtnPrimary:disabled {
-  opacity: 0.45;
+  background: var(--db-surface-2);
+  border-color: var(--db-line-subtle);
+  color: var(--db-muted);
+  opacity: 0.7;
   cursor: not-allowed;
 }

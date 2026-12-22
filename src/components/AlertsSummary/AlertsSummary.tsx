@@ -46,7 +46,9 @@ export function AlertsSummary({ alertas }: AlertsSummaryProps): ReactElement {
         </span>
         <span>
           <span className={styles.lastAlertLabel}>Última alerta registrada:</span>{' '}
-          <span className={styles.timeValue}>{lastAlert ?? 'Sin datos disponibles'}</span>
+          <span className={lastAlert ? styles.timeValue : styles.noDataInline}>
+            {lastAlert ?? 'Sin datos disponibles'}
+          </span>
         </span>
       </p>
     </section>

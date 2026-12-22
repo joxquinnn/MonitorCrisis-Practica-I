@@ -18,7 +18,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px 0;
-  border-top: 1px solid var(--db-line-strong);
+  border-top: 1px solid var(--db-line-subtle);
 }
 
 .title + .row {
@@ -96,7 +96,7 @@
 /* Debe ir al final para imponerse a .rowValue. */
 .noData {
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--db-muted);
 }
 

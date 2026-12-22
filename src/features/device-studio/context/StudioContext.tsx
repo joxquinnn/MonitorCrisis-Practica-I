@@ -58,11 +58,13 @@ interface StudioContextValue {
 const StudioContext = createContext<StudioContextValue | null>(null);
 
 function normalizeTheme(patch?: unknown): ThemeData {
-  const result: ThemeData = { ...DEFAULT_THEME };
+  const result: ThemeData = { ...DEFAULT_THEME, schema_version: 1 };
   if (!patch || typeof patch !== 'object') return result;
 
   for (const [key, value] of Object.entries(patch as Record<string, unknown>)) {
-    if (typeof value === 'string') {
+    if (key === 'schema_version') {
+      result.schema_version = 1;
+    } else if (typeof value === 'string') {
       if (key === 'mode') {
         result.mode = value === 'light' ? 'light' : 'dark';
       } else {
@@ -102,7 +104,7 @@ function loadInitialState(): PersistedStudioState {
       schema_version: 2,
       questions: [createInitialQuestion()],
     },
-    theme: { ...DEFAULT_THEME },
+    theme: { ...DEFAULT_THEME, schema_version: 1 },
     imageAssignments: [],
   };
 }
@@ -261,7 +263,7 @@ export function StudioProvider({ children }: { children: ReactNode }): ReactElem
       {
         schema_version: 2,
         questionnaire,
-        theme,
+        theme: { ...theme, schema_version: 1 },
         imageAssignments: cleanAssignments,
       },
       null,
@@ -314,7 +316,7 @@ export function StudioProvider({ children }: { children: ReactNode }): ReactElem
       schema_version: 2,
       questions: [createInitialQuestion()],
     });
-    setTheme({ ...DEFAULT_THEME });
+    setTheme({ ...DEFAULT_THEME, schema_version: 1 });
     setImageAssignments([]);
     setImageFiles({});
     localStorage.removeItem(STORAGE_KEY);

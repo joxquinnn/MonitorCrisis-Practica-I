@@ -1,8 +1,8 @@
-/* Tarjeta base: superficie blanca, borde fino y sombra con matiz celeste. */
+/* Tarjeta base: superficie blanca, borde estructural y sombra de elevación. */
 .card {
   position: relative;
   background: var(--db-surface);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   border-radius: var(--db-radius);
   padding: 24px;
   box-shadow: var(--db-shadow-card);

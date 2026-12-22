@@ -1,8 +1,6 @@
 .page {
   min-height: 100vh;
-  background:
-    radial-gradient(900px 320px at 50% -120px, rgba(186, 230, 253, 0.55), transparent 70%),
-    var(--db-bg);
+  background: var(--db-bg);
   color: var(--db-ink);
   font-family: var(--db-font);
   font-size: 16px;
@@ -13,13 +11,6 @@
 .page :global(*::before),
 .page :global(*::after) {
   box-sizing: border-box;
-}
-
-.page :global(button),
-.page :global(select),
-.page :global(input) {
-  font: inherit;
-  color: inherit;
 }
 
 .page :global(:focus-visible) {
@@ -39,7 +30,7 @@
 .section {
   display: grid;
   gap: 16px;
-  scroll-margin-top: calc(var(--db-navbar-h) + 20px);
+  scroll-margin-top: calc(var(--db-navbar-h) + 24px);
 }
 
 .sectionHead {
@@ -98,16 +89,85 @@
   padding: 14px 18px;
   border-radius: var(--db-radius);
   background: var(--db-surface);
-  border: 1px dashed var(--db-line-strong);
+  border: 1px dashed var(--db-line);
   color: var(--db-muted);
   font-size: 0.92rem;
 }
 
-.footnote {
+/* Alerta clínica visible para errores de conexión con AWS (HTTP 500, red, etc.). */
+.errorAlert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  border-radius: var(--db-radius);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  box-shadow: var(--db-shadow);
+  scroll-margin-top: calc(var(--db-navbar-h) + 24px);
+}
+
+.errorAlertContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.errorAlertIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #991b1b;
+}
+
+.errorAlertBody {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.errorAlertTitle {
   margin: 0;
-  text-align: center;
+  font-family: var(--db-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #991b1b;
+}
+
+.errorAlertDesc {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #991b1b;
+}
+
+.errorRetryBtn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #fca5a5;
+  background: #ffffff;
+  color: #991b1b;
   font-size: 0.82rem;
-  color: var(--db-muted);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.errorRetryBtn:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+}
+
+.errorRetryBtn:active {
+  background: #fecaca;
 }
 
 @media (max-width: 560px) {

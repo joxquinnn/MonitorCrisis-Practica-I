@@ -5,14 +5,16 @@
 
 .header {
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--db-line-strong);
+  border-bottom: 1px solid var(--db-line);
 }
 
+/* N1 · Título de paso */
 .title {
   margin: 0;
   font-family: var(--db-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
   color: var(--db-ink);
 }
 
@@ -27,13 +29,15 @@
   gap: 14px;
 }
 
+/* N3 · Separador de sección */
 .sectionLabel {
   margin: 0;
+  font-family: var(--db-display);
   font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--db-muted);
+  color: var(--db-brand-strong);
 }
 
 .gridTwo {
@@ -50,22 +54,27 @@
 
 .questionGroup {
   background: var(--db-surface);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   border-radius: var(--db-radius);
   padding: 20px;
   box-shadow: var(--db-shadow-card);
   display: grid;
   gap: 16px;
+  scroll-margin-top: calc(var(--db-navbar-h) + 24px);
 }
 
+/* N2 · Encabezado de tarjeta */
 .questionGroupTitle {
   margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--db-line-subtle);
   display: flex;
   align-items: center;
   gap: 10px;
   font-family: var(--db-display);
-  font-size: 0.98rem;
+  font-size: 1.2rem;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--db-ink);
 }
 
@@ -73,21 +82,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--db-brand-soft);
-  border: 1px solid var(--db-line);
-  color: var(--db-brand-strong);
-  font-size: 0.78rem;
+  background: var(--db-brand);
+  color: var(--db-brand-ink);
+  font-family: var(--db-display);
+  font-size: 0.85rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
 .slotCard {
-  background: var(--db-bg);
-  border: 1px solid var(--db-line-strong);
-  border-radius: 14px;
+  background: var(--db-surface-2);
+  border: 1px solid var(--db-line);
+  border-radius: 12px;
   padding: 16px;
   display: grid;
   gap: 12px;
@@ -96,7 +106,7 @@
 
 .slotDragOver {
   border-color: var(--db-brand);
-  background: var(--db-surface-2);
+  background: var(--db-surface-3);
 }
 
 .slotHead {
@@ -106,8 +116,10 @@
   gap: 8px;
 }
 
+/* N4 · Etiqueta primaria */
 .slotTitle {
-  font-size: 0.9rem;
+  font-family: var(--db-font);
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--db-ink);
   overflow: hidden;
@@ -122,11 +134,16 @@
   font-size: 0.78rem;
   font-weight: 700;
   color: #047857;
+  flex-shrink: 0;
 }
 
+/* N6 · Ayuda / Metadatos */
 .statusEmpty {
-  font-size: 0.78rem;
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
+  flex-shrink: 0;
 }
 
 .dropzone {
@@ -134,7 +151,7 @@
   width: 100%;
   height: 176px;
   border-radius: 12px;
-  border: 2px dashed var(--db-line-strong);
+  border: 2px dashed var(--db-line);
   background: var(--db-surface);
   display: flex;
   flex-direction: column;
@@ -144,11 +161,12 @@
   text-align: center;
   cursor: pointer;
   overflow: hidden;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .dropzone:hover {
   border-color: var(--db-brand);
+  background: var(--db-surface-2);
 }
 
 .previewImg {
@@ -171,23 +189,28 @@
   color: var(--db-muted);
 }
 
+/* N5 · Sub-etiqueta / Control */
 .dropMain {
   margin: 0;
-  font-size: 0.84rem;
+  font-family: var(--db-font);
+  font-size: 0.81rem;
   font-weight: 600;
-  color: var(--db-ink);
+  color: var(--db-ink-2);
 }
 
+/* N6 · Ayuda / Metadatos */
 .dropHint {
   margin: 0;
-  font-size: 0.76rem;
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -209,7 +232,7 @@
   border-radius: 8px;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -237,6 +260,10 @@
   cursor: pointer;
 }
 
+.reuploadBtn:hover {
+  background: #fef3c7;
+}
+
 .slotActions {
   display: flex;
   align-items: center;
@@ -245,12 +272,18 @@
 }
 
 .fitSelect {
-  padding: 5px 8px;
+  min-height: 32px;
+  padding: 4px 8px;
   border-radius: 8px;
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   background: var(--db-surface);
-  color: var(--db-ink);
-  font-size: 0.8rem;
+  color: var(--db-ink-2);
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+
+.fitSelect:hover {
+  border-color: var(--db-ink-2);
 }
 
 .actionLinks {
@@ -262,41 +295,55 @@
 
 .linkPrimary,
 .linkDanger {
-  padding: 0;
+  padding: 4px 8px;
   border: 0;
+  border-radius: 6px;
   background: transparent;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .linkPrimary {
   color: var(--db-brand-strong);
 }
 
-.linkPrimary:hover,
-.linkDanger:hover {
+.linkPrimary:hover:not(:disabled) {
+  background: var(--db-surface-3);
   text-decoration: underline;
 }
 
+.linkPrimary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .linkDanger {
-  color: #b91c1c;
+  color: #991b1b;
+}
+
+.linkDanger:hover {
+  background: #fef2f2;
+  text-decoration: underline;
 }
 
 .logsBox {
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   border-radius: var(--db-radius);
   padding: 14px 18px;
   background: var(--db-surface);
+  box-shadow: var(--db-shadow);
 }
 
 .logsSummary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--db-muted);
+  font-family: var(--db-font);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--db-ink-2);
   cursor: pointer;
   list-style: none;
 }
@@ -305,10 +352,18 @@
   display: none;
 }
 
+.logsSummary svg {
+  transition: transform 0.15s ease;
+}
+
+.logsBox[open] .logsSummary svg {
+  transform: rotate(180deg);
+}
+
 .logsBody {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--db-line-strong);
+  border-top: 1px solid var(--db-line-subtle);
   display: grid;
   gap: 10px;
 }
@@ -317,7 +372,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
+  gap: 12px;
+  font-family: var(--db-font);
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--db-muted);
 }
 
@@ -331,8 +389,8 @@
 .logEntry {
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid var(--db-line-strong);
-  background: var(--db-bg);
+  border: 1px solid var(--db-line);
+  background: var(--db-surface-2);
   font-size: 0.8rem;
 }
 
@@ -345,7 +403,7 @@
 .logEntryError {
   background: #fef2f2;
   border-color: #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
 }
 
 .logMeta {

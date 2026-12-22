@@ -41,6 +41,7 @@ export function QuestionnaireStep({ spec }: { spec: ApiSpec | null }): ReactElem
   const [errors, setErrors] = useState<ValidationError[]>([]);
   const [validating, setValidating] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
+  const [confirmDeleteUid, setConfirmDeleteUid] = useState<string | null>(null);
 
   const debouncedQ = useDebounce(questionnaire, 600);
   const exportableQ = useMemo(() => getExportableQuestionnaire(debouncedQ), [debouncedQ]);
@@ -122,6 +123,7 @@ export function QuestionnaireStep({ spec }: { spec: ApiSpec | null }): ReactElem
           const qNumber = qi + 1;
           const qErrors = errorsFor(`questions[${qi}]`);
           const otherQuestions = questionnaire.questions.filter((other) => other.uid !== q.uid);
+          const isConfirmingDelete = confirmDeleteUid === q.uid;
 
           return (
             <article
@@ -134,22 +136,43 @@ export function QuestionnaireStep({ spec }: { spec: ApiSpec | null }): ReactElem
                   <h3 className={styles.questionTitle}>Pregunta {qNumber}</h3>
                 </div>
 
-                {totalQuestions > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => removeQuestion(q.uid)}
-                    className={styles.removeBtn}
-                    aria-label={`Eliminar pregunta ${qNumber}`}
-                  >
-                    <CloseIcon size={14} />
-                    <span>Eliminar</span>
-                  </button>
-                )}
+                {totalQuestions > 1 &&
+                  (!isConfirmingDelete ? (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteUid(q.uid)}
+                      className={styles.removeBtn}
+                      aria-label={`Eliminar pregunta ${qNumber}`}
+                    >
+                      <CloseIcon size={14} />
+                      <span>Eliminar</span>
+                    </button>
+                  ) : (
+                    <div className={styles.confirmGroup}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          removeQuestion(q.uid);
+                          setConfirmDeleteUid(null);
+                        }}
+                        className={styles.confirmRemoveBtn}
+                      >
+                        Confirmar eliminación
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteUid(null)}
+                        className={styles.cancelRemoveBtn}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  ))}
               </div>
 
               <div className={styles.fieldGroup}>
                 <div className={styles.labelRow}>
-                  <label htmlFor={`q-text-${q.uid}`} className={styles.label}>
+                  <label htmlFor={`q-text-${q.uid}`} className={styles.primaryLabel}>
                     Texto en pantalla
                   </label>
                   <span className={styles.counter}>
@@ -200,8 +223,10 @@ export function QuestionnaireStep({ spec }: { spec: ApiSpec | null }): ReactElem
                 ))}
 
               <div className={styles.answersHeader}>
-                <span>Opciones de respuesta ({q.answers.length} de 4)</span>
-                <span>Mínimo 2 · Máximo 4</span>
+                <span className={styles.sectionLabel}>
+                  Opciones de respuesta ({q.answers.length} de 4)
+                </span>
+                <span className={styles.answersHint}>Mínimo 2 · Máximo 4</span>
               </div>
 
               <div className={styles.answersList}>
@@ -214,11 +239,26 @@ export function QuestionnaireStep({ spec }: { spec: ApiSpec | null }): ReactElem
                       key={ans.uid}
                       className={`${styles.answerCard} ${aErrors.length > 0 ? styles.answerCardError : ''}`}
                     >
+                      <div className={styles.answerCardHead}>
+                        <span className={styles.sectionLabel}>Opción {ai + 1}</span>
+                        {q.answers.length > 2 && (
+                          <button
+                            type="button"
+                            onClick={() => removeAnswer(q.uid, ans.uid)}
+                            className={styles.removeBtn}
+                            aria-label={`Eliminar opción ${ai + 1}`}
+                          >
+                            <CloseIcon size={14} />
+                            <span>Quitar opción</span>
+                          </button>
+                        )}
+                      </div>
+
                       <div className={styles.answerTop}>
                         <div className={styles.fieldGroup}>
                           <div className={styles.labelRow}>
                             <label htmlFor={`ans-label-${ans.uid}`} className={styles.label}>
-                              Etiqueta del botón ({ai + 1})
+                              Etiqueta del botón
                             </label>
                             <span className={styles.counter}>
                               {ans.label.length} / {labelMax}
@@ -258,17 +298,6 @@ export function QuestionnaireStep({ spec }: { spec: ApiSpec | null }): ReactElem
                             ))}
                           </select>
                         </div>
-
-                        {q.answers.length > 2 && (
-                          <button
-                            type="button"
-                            onClick={() => removeAnswer(q.uid, ans.uid)}
-                            className={styles.removeBtn}
-                            aria-label={`Eliminar respuesta ${ai + 1}`}
-                          >
-                            <CloseIcon size={15} />
-                          </button>
-                        )}
                       </div>
 
                       <div className={styles.blocksSection}>

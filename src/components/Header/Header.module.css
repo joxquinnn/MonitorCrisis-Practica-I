@@ -2,22 +2,22 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--db-surface);
   border-bottom: 1px solid var(--db-line);
+  box-shadow: var(--db-shadow-header);
 }
 
 .nav {
   width: 100%;
   max-width: var(--db-container);
   min-height: var(--db-navbar-h);
+  height: auto;
   margin: 0 auto;
-  padding: 10px 28px;
+  padding: 10px 24px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 .brand {
@@ -45,7 +45,7 @@
 
 .statusGroup {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -55,15 +55,15 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
-  padding: 6px 12px;
-  min-height: 36px;
+  padding: 5px 10px;
+  min-height: 32px;
   border-radius: 999px;
   background: var(--db-surface-2);
   border: 1px solid var(--db-line);
   color: var(--db-ink);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -71,6 +71,7 @@
 .chipIcon {
   display: inline-flex;
   color: var(--db-brand);
+  flex-shrink: 0;
 }
 
 .chipLabel {
@@ -95,11 +96,11 @@
 .chipOff {
   background: #fef2f2;
   border-color: #fecaca;
-  color: #b91c1c;
+  color: #991b1b;
 }
 
 .chipOff .chipIcon {
-  color: #b91c1c;
+  color: #991b1b;
 }
 
 .viewSwitcher {
@@ -108,18 +109,19 @@
   padding: 4px;
   border-radius: 12px;
   background: var(--db-surface-2);
-  border: 1px solid var(--db-line-strong);
+  border: 1px solid var(--db-line);
   gap: 4px;
+  flex-shrink: 0;
 }
 
 .viewTab {
   min-height: 34px;
-  padding: 0 14px;
+  padding: 0 12px;
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--db-muted);
-  font-size: 0.85rem;
+  color: var(--db-ink-2);
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -128,7 +130,11 @@
 
 .viewTab:hover:not(.viewTabActive) {
   color: var(--db-ink);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--db-surface-3);
+}
+
+.viewTab:active:not(.viewTabActive) {
+  background: var(--db-line-subtle);
 }
 
 .viewTabActive {
@@ -137,7 +143,7 @@
   box-shadow: var(--db-shadow);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1099px) {
   .nav {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 10px 16px;
@@ -147,6 +153,7 @@
   .statusGroup {
     grid-column: 1 / -1;
     grid-row: 2;
+    flex-wrap: wrap;
     justify-content: flex-start;
   }
 }
@@ -167,6 +174,8 @@
   .viewTab {
     flex: 1;
     text-align: center;
+    white-space: normal;
+    padding: 6px 10px;
   }
 
   .chip {

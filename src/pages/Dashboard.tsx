@@ -10,6 +10,7 @@ import { TopSymptom } from '../components/TopSymptom/TopSymptom';
 import { DeviceStudio } from '../features/device-studio/DeviceStudio';
 import { StudioProvider } from '../features/device-studio/context/StudioContext';
 import { useAwsEnvios } from '../hooks/useAwsenvios';
+import { Svg } from '../icons/Svg';
 import { isAlertState } from '../utils/clinical.utils';
 import styles from '../styles/Dashboard.module.css';
 
@@ -33,7 +34,7 @@ const IGNORED_PATTERNS = new Set(['en reposo', 'sin registro', 'normal', '']);
 
 export default function Dashboard(): ReactElement {
   const [activeView, setActiveView] = useState<ActiveView>('monitor');
-  const { ultimo, historial, cargando, error } = useAwsEnvios(5000, 50);
+  const { ultimo, historial, cargando, error, recargar } = useAwsEnvios(5000, 50);
 
   const registro = ultimo as (typeof ultimo & EstadisticasPayload) | null;
 
@@ -150,14 +151,35 @@ export default function Dashboard(): ReactElement {
                 description="Supervisión continua del estado del paciente, nivel de gravedad y actividad del dispositivo sincronizado."
               />
 
-              {!registro && (
-                <p className={styles.status} role="status" aria-live="polite">
-                  {error
-                    ? `Error al conectar con AWS (${error})`
-                    : cargando
+              {error ? (
+                <div className={styles.errorAlert} role="alert" aria-live="assertive">
+                  <div className={styles.errorAlertContent}>
+                    <span className={styles.errorAlertIcon}>
+                      <Svg size={20}>
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <path d="M12 9v4" />
+                        <path d="M12 17h.01" />
+                      </Svg>
+                    </span>
+                    <div className={styles.errorAlertBody}>
+                      <p className={styles.errorAlertTitle}>Error de conexión con AWS</p>
+                      <p className={styles.errorAlertDesc}>
+                        No se pudieron obtener datos de telemetría ({error}).
+                      </p>
+                    </div>
+                  </div>
+                  <button type="button" onClick={recargar} className={styles.errorRetryBtn}>
+                    Reintentar
+                  </button>
+                </div>
+              ) : (
+                !registro && (
+                  <p className={styles.status} role="status" aria-live="polite">
+                    {cargando
                       ? 'Sincronizando registros desde AWS…'
                       : 'Esperando el primer envío desde la aplicación móvil…'}
-                </p>
+                  </p>
+                )
               )}
 
               <section className={styles.section} aria-labelledby="sec-current">
@@ -199,10 +221,6 @@ export default function Dashboard(): ReactElement {
               <DeviceStudio />
             </>
           )}
-
-          <p className={styles.footnote}>
-            Vigía · Sistema clínico de monitoreo y configuración de dispositivo.
-          </p>
         </main>
       </div>
     </StudioProvider>

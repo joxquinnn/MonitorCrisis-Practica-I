@@ -1,25 +1,25 @@
 /*
- * Tokens globales del dashboard — Modo Claro clínico con acento celeste.
+ * Tokens globales del dashboard — Modo Claro clínico con separación real de capas.
  * Todos los pares texto/fondo de este archivo cumplen WCAG 2.1 AA.
  */
 :root {
   color-scheme: light;
 
-  /* Fondos */
-  --db-bg: #f8fdff;
-  --db-surface: #ffffff;
-  --db-surface-2: #ecfeff;
-  --db-surface-3: #e0f2fe;
+  /* Capas y Fondos (mayor separación entre canvas y tarjeta) */
+  --db-bg: #eef4f7;           /* Canvas frío clínico, separa tarjetas blancas */
+  --db-surface: #ffffff;      /* Tarjeta principal */
+  --db-surface-2: #f4f9fb;    /* Sub-superficie / cabecera interna */
+  --db-surface-3: #e1eff5;    /* Hover / estado activo suave */
 
-  /* Texto (nunca cyan pastel) */
-  --db-ink: #0f172a;
-  --db-ink-strong: #0f172a;
-  --db-muted: #475569;
-  --db-faint: #475569;
+  /* Texto */
+  --db-ink: #0f172a;          /* Títulos y datos primarios (alto contraste) */
+  --db-ink-2: #334155;        /* Sub-etiquetas y controles */
+  --db-muted: #475569;        /* Ayudas, contadores y metadatos */
 
   /* Bordes */
-  --db-line: #cffafe;
-  --db-line-strong: #e2e8f0;
+  --db-line: #cbd5e1;         /* Borde estructural visible */
+  --db-line-subtle: #e2e8f0;  /* Separadores internos finos */
+  --db-line-brand: #a5d8e6;   /* Borde de acento clínico */
 
   /* Acento interactivo */
   --db-brand: #0e7490;
@@ -27,18 +27,18 @@
   --db-brand-ink: #ffffff;
   --db-brand-soft: #e0f2fe;
 
-  /* Sombras */
-  --db-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --db-shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.07);
-  --db-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -16px rgba(14, 116, 144, 0.22);
+  /* Sombras de elevación */
+  --db-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --db-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(14, 116, 144, 0.14);
+  --db-shadow-header: 0 4px 16px -8px rgba(15, 23, 42, 0.12);
 
   /* Tipografía */
   --db-font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --db-display: 'Sora', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 
   /* Layout */
-  --db-navbar-h: 68px;
+  --db-navbar-h: 72px;
   --db-container: 1280px;
-  --db-radius: 16px;
-  --db-radius-lg: 20px;
+  --db-radius: 14px;
+  --db-radius-lg: 18px;
 }

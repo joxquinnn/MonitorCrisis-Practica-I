@@ -63,12 +63,12 @@ export function Header({
             </span>
           </p>
 
-          <p className={styles.chip}>
+          <p className={styles.chip} title="Última sincronización recibida">
             <span className={styles.chipIcon} aria-hidden="true">
-              <ClockIcon size={18} />
+              <ClockIcon size={16} />
             </span>
             <span>
-              <span className={styles.chipLabel}>Sincronización:</span>{' '}
+              <span className={styles.chipLabel}>Sync:</span>{' '}
               <span className={styles.numValue}>{lastSync ?? 'Sin datos disponibles'}</span>
             </span>
           </p>
